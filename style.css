@@ -1,0 +1,222 @@
+
+/* 1. General style */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f3eb;
+    color: #3e2723;
+    line-height: 1.6;
+}
+
+/* 2. Skip to Main Content */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background-color: #ffffff;
+    color: #3e2723;
+    padding: 12px 20px;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* 3. Header */
+header {
+    background-color: #4e342e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+/* 4. Navigation - Flexbox */
+nav ul {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    padding: 10px;
+    margin: 15px 0 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+nav a:hover,
+nav a:focus,
+nav a[aria-current="page"] {
+    background-color: #ffffff;
+    color: #4e342e;
+}
+
+/* 5. Main content */
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 30px;
+}
+
+main > p {
+    text-align: center;
+}
+
+/* 6. Image Box Model */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid #795548;
+    padding: 5px;
+    border-radius: 15px;
+    background-color: white;
+}
+
+/* 7. Home page */
+.hero-image {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: 400px;
+    object-fit: cover;
+    margin: 25px auto;
+}
+
+/* 8. Menu page - CSS Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.menu-item {
+    background-color: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px #00000015;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.menu-item h3 {
+    margin-bottom: 5px;
+}
+
+.menu-item p {
+    font-weight: bold;
+    color: #795548;
+}
+
+/* 9. Hover effect */
+.menu-item img:hover {
+    transform: scale(1.05);
+}
+
+/* 10. Nth-child selector */
+.menu-item:nth-child(even) img {
+    border-radius: 35px 5px;
+}
+
+/* 11. About page - Flexbox */
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.about-image {
+    width: 45%;
+    object-fit: cover;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* 12. Footer */
+footer {
+    background-color: #4e342e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* 13. Keyboard focus */
+a:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 3px;
+}
+
+/* 14. Responsive design */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-container {
+        flex-direction: column;
+    }
+
+    .about-image {
+        width: 100%;
+    }
+
+    .hero-image {
+        height: 280px;
+    }
+
+    nav ul {
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 15. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .menu-item img,
+    nav a {
+        transition: none;
+    }
+
+    .menu-item img:hover {
+        transform: none;
+    }
+}
